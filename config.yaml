@@ -1,5 +1,6 @@
 # Every setting that changes a result. reproduce.ipynb reads this file; no number is typed inside the notebook cells.
 quick_run: false            # true = pipeline check only (seed 42, 1 epoch per stage, C1 on 80 photos per class), about 20 min on a T4
+one_seed_run: false         # true = the swap-test run: seed 42 only, full epochs, about 1 h on a T4; compared with the reported seed-42 numbers
 
 seeds: [42, 43, 44]         # the same seed list for every model (S = 3), fixed before any run
 split_seed: 42              # seed of the frozen splits (W05) and of the two field-validation halves used in R04

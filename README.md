@@ -6,13 +6,15 @@ Final model **R06**: MobileNetV2 trained on PlantVillage (R04), then trained on 
 Strongest baseline **C1**: frozen ResNet18 features + Logistic Regression.
 
 ## Reproduce the main result (Colab, T4 GPU)
-1. Get the files: clone this repository (`git clone https://github.com/shahd-05/plant-disease-lab-to-field`, tag `v1.0-W10`) or unzip `W10_ReproPack.zip`. Open `reproduce.ipynb` in Colab and choose **Runtime → Change runtime type → T4 GPU**.
-2. Upload the pack's files and folders next to the notebook (Files panel, `/content`): `config.yaml`, `requirements.txt`, `splits/`, `results/`.
+1. Open `reproduce.ipynb` in Colab and choose **Runtime → Change runtime type → T4 GPU**.
+2. In the Files panel (`/content`), upload the pack ZIP **as it is** (`W10_…ReproPack.zip`, do not unzip it): the notebook's cell 0 unzips it.
+   Already unzipped files, or a clone of this repository (`git clone https://github.com/shahd-05/plant-disease-lab-to-field`, tag `v1.0-W10`), work too.
    No Google Drive is needed; every path is relative.
-3. Pick the length in `config.yaml`:
+3. Pick the length in `config.yaml` (run cell 0 once so the file appears, open it from the Files panel, edit, save):
+   * `one_seed_run: true` — **the swap-test run, about 1 h**: seed 42 only, full epochs (R04 ≈ 30 min, R06 ≈ 12 min, C1 ≈ 10 min, data download ≈ 10 min). Your numbers are compared with the reported seed-42 numbers.
    * `quick_run: true` — pipeline check, **about 20 min**: seed 42, 1 epoch per stage, C1 on 80 photos per class. Its numbers are **not** expected to match; it shows that every step runs.
-   * `quick_run: false` — full reproduction, **about 2.5–3 h**: R04 ≈ 1.6 h (3 seeds), R06 ≈ 35 min, C1 ≈ 10 min, data download ≈ 10 min.
-4. **Runtime → Run all.** The notebook installs `requirements.txt`, downloads both datasets at the commits in `config.yaml`, reads the frozen splits, trains, scores and compares your numbers with `results/expected_results.csv`.
+   * both `false` (as shipped) — full reproduction, **about 2.5–3 h**: 3 seeds (R04 ≈ 1.6 h, R06 ≈ 35 min, C1 ≈ 10 min, data ≈ 10 min).
+4. **Runtime → Run all.** The notebook installs `requirements.txt`, downloads both datasets at the commits in `config.yaml`, reads the frozen splits, trains, scores and compares your numbers with the reported ones (last cell: YES / NO).
 
 **Faster check (seconds, no training):** Section 5 of the notebook recomputes every reported number from the predictions in `results/predictions/`.
 
@@ -26,7 +28,7 @@ Strongest baseline **C1**: frozen ResNet18 features + Logistic Regression.
 
 All rows: AdaBN statistics from field_stop (no labels), scored on the same 486 photos. R06 vs R04: +18.0 points; R06 vs C1: +22.1 points; R06 vs R05b: +1.2 points (inside the ±4.4-point margin, same level; R06 forgets the lab less: lab-val 0.948 vs 0.892).
 
-**Pass:** your mean lands within the reported ± sd (Section 9 of the notebook prints YES / NO).
+**Pass:** your number lands within the reported ± sd (seed spread; at least ±0.01). The last cell of the notebook prints YES / NO.
 Seeded runs on a T4 usually match to about three decimals; another GPU type should still land within ± sd.
 The numbers above were trained before `torch.backends.cudnn.deterministic = True` was added to the seed cell, so a re-run can differ in the last decimals.
 
