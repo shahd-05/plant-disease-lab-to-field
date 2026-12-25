@@ -1,0 +1,54 @@
+# Every setting that changes a result. reproduce.ipynb reads this file; no number is typed inside the notebook cells.
+quick_run: false            # true = pipeline check only (seed 42, 1 epoch per stage, C1 on 80 photos per class), about 20 min on a T4
+
+seeds: [42, 43, 44]         # the same seed list for every model (S = 3), fixed before any run
+split_seed: 42              # seed of the frozen splits (W05) and of the two field-validation halves used in R04
+
+data:
+  plantvillage_repo: https://github.com/spMohanty/PlantVillage-Dataset
+  plantvillage_commit: 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a
+  plantvillage_folder: raw/color
+  plantdoc_repo: https://github.com/pratikkayal/PlantDoc-Dataset
+  plantdoc_commit: 5467f6012d78d1c446145d5f582da6096f852ae8
+  split_dir: splits                 # pv_split.csv, plantdoc_split.csv, field_adapt_split.csv
+  field_split_fingerprint: 9a86a202 # field_train 270 / field_stop 485 / field_score 486
+
+input:
+  resize: 256
+  crop: 224                         # ImageNet normalisation
+
+augmentation:                       # training images only (W05 decision)
+  crop_scale: [0.6, 1.0]
+  flip_probability: 0.5
+  color_jitter: 0.3
+  hue_jitter: 0.05
+  blur_probability: 0.3
+  blur_sigma: [0.1, 2.0]
+  blur_kernel: 9
+
+baseline_c1:                        # strongest W07 baseline: frozen ResNet18 features + Logistic Regression
+  logreg_c: 0.1
+  max_iter: 2000
+
+r04:                                # MobileNetV2 trained on PlantVillage (W09, kept run)
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 64
+  max_epochs: 8
+  patience: 3                       # early stopping on field-validation macro-F1 with AdaBN (two halves)
+
+r06:                                # final model: joint training on lab + 270 field photos, L = L_source + lambda * L_target
+  lambda: 3                         # chosen from {0.3, 1, 3} on field_stop with seed 42
+  lab_batch: 64
+  field_batch: 32
+  weight_decay: 1.0e-4
+  head_lr: 1.0e-3                   # stage A: head only
+  head_epochs: 15
+  head_patience: 3
+  finetune_lr: 1.0e-5               # stage B: features[14:] + head
+  finetune_epochs: 40
+  finetune_patience: 4
+  unfreeze_from: 14
+
+output_dir: outputs                 # everything the notebook writes (relative path, no Google Drive)
+results_dir: results                # expected_results.csv and predictions/ shipped with the pack

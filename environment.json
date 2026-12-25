@@ -1,0 +1,19 @@
+{
+ "python": "3.13.18",
+ "gpu": "Tesla T4",
+ "libraries": {
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scikit-learn": "1.6.1",
+  "scipy": "1.16.3",
+  "pillow": "13.0.0",
+  "matplotlib": "3.10.0",
+  "pyyaml": "6.0.5"
+ },
+ "dataset_commits": {
+  "PlantVillage-Dataset": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+  "PlantDoc-Dataset": "5467f6012d78d1c446145d5f582da6096f852ae8"
+ }
+}

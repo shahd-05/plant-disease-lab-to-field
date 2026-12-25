@@ -1,0 +1,22 @@
+run,parent,seed,change,status,score_split,macro_f1,lab_val_f1,kept_at,decision
+R01,-,42,"W07 baseline (C1: Logistic Regression on frozen ResNet18 features, C = 0.1) through the W09 evaluation code",finished,field-validation (2 halves),0.2048,0.9557,,baseline
+R02,R01,42,"C3 MobileNetV2 fine-tuned with the W06 recipe, 8 epochs, best epoch kept",finished,field-validation (2 halves),0.2243,0.9966,5,parent of R03
+R02,R01,43,"C3 MobileNetV2 fine-tuned with the W06 recipe, 8 epochs, best epoch kept",finished,field-validation (2 halves),0.2371,0.9765,1,parent of R03
+R02,R01,44,"C3 MobileNetV2 fine-tuned with the W06 recipe, 8 epochs, best epoch kept",finished,field-validation (2 halves),0.2429,0.9872,1,parent of R03
+R03,R02,42,"augmentation added to the training images (crop, flip, colour jitter, blur)",finished,field-validation (2 halves),0.249,0.9793,2,parent of R04
+R03,R02,43,"augmentation added to the training images (crop, flip, colour jitter, blur)",finished,field-validation (2 halves),0.2442,0.995,5,parent of R04
+R03,R02,44,"augmentation added to the training images (crop, flip, colour jitter, blur)",finished,field-validation (2 halves),0.2483,0.973,1,parent of R04
+R04,R03,42,one change from R03: learning rate 3e-4 -> 1e-4 (W09 Cell 6),finished,field-validation (2 halves),0.2625,0.9789,1,kept in W09 (start of both methods)
+R04,R03,43,one change from R03: learning rate 3e-4 -> 1e-4 (W09 Cell 6),finished,field-validation (2 halves),0.2584,0.9922,4,kept in W09 (start of both methods)
+R04,R03,44,one change from R03: learning rate 3e-4 -> 1e-4 (W09 Cell 6),finished,field-validation (2 halves),0.2543,0.9858,2,kept in W09 (start of both methods)
+R05,R04,42,"Method 1 first try: fine-tune R04 on field_train, BatchNorm lab in training / field at scoring",finished,field_score,0.3239,0.9249,"stage B, epoch 20",failed (design: BatchNorm mismatch) -> replaced by R05b
+R05,R04,43,"Method 1 first try: fine-tune R04 on field_train, BatchNorm lab in training / field at scoring",finished,field_score,0.3029,0.9441,"stage B, epoch 1",failed (design: BatchNorm mismatch) -> replaced by R05b
+R05,R04,44,"Method 1 first try: fine-tune R04 on field_train, BatchNorm lab in training / field at scoring",stopped (not finished),field_score,,,,failed (design: BatchNorm mismatch) -> replaced by R05b
+R05b,R04,42,"Method 1: fine-tune R04, AdaBN from field_stop set once and fixed; stage B cap 40",finished,field_score,0.4083,0.7988,"stage B, epoch 2",same level as R06; not chosen (more forgetting)
+R05b,R04,43,"Method 1: fine-tune R04, AdaBN from field_stop set once and fixed; stage B cap 40",finished,field_score,0.4285,0.9341,"stage B, epoch 11",same level as R06; not chosen (more forgetting)
+R05b,R04,44,"Method 1: fine-tune R04, AdaBN from field_stop set once and fixed; stage B cap 40",finished,field_score,0.4195,0.9426,"stage B, epoch 1",same level as R06; not chosen (more forgetting)
+R06 λ=0.3,R04,42,Method 2 λ trial: L = L_source + 0.3 · L_target,finished,field_score,0.4058,0.9809,"stage B, epoch 2",not chosen: lower field_stop macro-F1
+R06 λ=1,R04,42,Method 2 λ trial: L = L_source + 1 · L_target,finished,field_score,0.4222,0.9649,"stage A, epoch 15",not chosen: lower field_stop macro-F1
+R06,R04,42,Method 2: joint training L = L_source + 3 · L_target,finished,field_score,0.4184,0.9386,"stage B, epoch 4",final model
+R06,R04,43,Method 2: joint training L = L_source + 3 · L_target,finished,field_score,0.448,0.9602,"stage B, epoch 6",final model
+R06,R04,44,Method 2: joint training L = L_source + 3 · L_target,finished,field_score,0.4258,0.9454,"stage B, epoch 1",final model
