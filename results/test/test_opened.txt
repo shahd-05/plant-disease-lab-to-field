@@ -1,0 +1,1 @@
+Test sets opened on 2027-01-01 13:55. Final model fixed before: R06 (lambda = 3). Runs scored: C0, C1, R04, R05b, R06 (+ ablations), seeds [42, 43, 44].

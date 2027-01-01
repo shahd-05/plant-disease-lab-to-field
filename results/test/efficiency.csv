@@ -1,0 +1,2 @@
+model,parameters (millions),file size (MB),latency CPU (ms / photo),latency GPU T4 (ms / photo)
+R06 (MobileNetV2),2.26,9.3,23.4,5.3

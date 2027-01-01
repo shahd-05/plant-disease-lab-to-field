@@ -1,0 +1,14 @@
+crop,classes,test photos,accuracy,right crop (any class)
+Potato,2,98,0.252,0.442
+"Pepper,_bell",2,63,0.312,0.354
+Soybean,1,32,0.323,0.323
+Peach,1,56,0.333,0.333
+Tomato,8,351,0.345,0.699
+Cherry_(including_sour),1,28,0.345,0.345
+Blueberry,1,58,0.351,0.351
+Apple,3,137,0.365,0.455
+Raspberry,1,59,0.503,0.503
+Corn_(maize),3,183,0.587,0.92
+Squash,1,64,0.615,0.615
+Grape,2,65,0.677,0.697
+Strawberry,1,48,0.736,0.736

@@ -1,0 +1,4 @@
+R06 vs,difference (points),95% CI (points),p-value,verdict
+R04,16.5,"[14.4, 18.4]",0.0,real gain (interval above 0)
+C1,23.5,"[20.6, 25.9]",0.0,real gain (interval above 0)
+R05b,1.0,"[0.1, 1.9]",0.028,real gain (interval above 0)

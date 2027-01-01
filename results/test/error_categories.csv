@@ -1,0 +1,6 @@
+category,wrong photos per seed (mean),% of the errors
+wrong crop (diseased -> other crop's disease),196.3,27.6
+"right crop, wrong disease",187.0,26.3
+wrong crop (healthy -> other healthy crop),165.7,23.3
+missed disease (diseased -> healthy),82.3,11.6
+false alarm (healthy -> diseased),80.7,11.3
